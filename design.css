@@ -1,0 +1,484 @@
+/* lookout: the New design layer (Settings → This browser → New design, beta). Every rule hangs off data-redesign on
+   <html>, so the classic look is untouched. Loaded last by index.html and setup.html. */
+/* t3code's design language (pingdotgg/t3code apps/web/src/index.css and components/ui): zinc neutrals on a near-white
+   canvas, a true-black canvas in dark with cards one step up; borders instead of soft lifts; 8 px controls and 12 px cards;
+   one blue primary; status as quiet tinted badges; switches and focus rings in the primary blue. */
+:root[data-redesign]{
+  --page:#FCFCFC; --card:#FFFFFF; --soft:#F4F4F5; --hover:#F4F4F5;
+  --line:#E4E4E7; --line-2:#D4D4D8;
+  --t1:#18181B; --t2:#52525B; --t3:#71717A;
+  --blue:#1B4ED8; --blue-soft:rgba(27,78,216,.08); --blue-fill:rgba(27,78,216,.24);
+  --green:#10B981; --green-t:#047857; --red:#EF4444; --red-t:#B91C1C; --yellow:#F59E0B; --yellow-t:#B45309;
+  --shade:rgba(0,0,0,.32);
+}
+:root[data-redesign][data-theme="dark"]{
+  --page:#000000; --card:#111111; --soft:#1A1A1A; --hover:#1F1F1F;
+  --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --t1:#F5F5F5; --t2:#A3A3A3; --t3:#8F8F8F;
+  --blue:#346BF1; --blue-soft:rgba(52,107,241,.16); --blue-fill:rgba(52,107,241,.36);
+  --green:#10B981; --green-t:#34D399; --red:#F05A5A; --red-t:#F87171; --yellow:#F59E0B; --yellow-t:#FBBF24;
+  --shade:rgba(0,0,0,.72);
+}
+:root[data-redesign] .nv{
+  --page:#FCFCFC; --tile:#FFFFFF; --inset:#FAFAFA; --hair:#E4E4E7; --hair-2:#D4D4D8;
+  --lift:0 0 0 1px var(--hair), 0 1px 2px rgba(0,0,0,.04); --lift-h:0 0 0 1px var(--hair-2), 0 1px 2px rgba(0,0,0,.05);
+  --pop:0 0 0 1px var(--hair), 0 8px 24px -6px rgba(0,0,0,.12);
+  --track:#F4F4F5; --dot-idle:#E4E4E7; --ok:var(--green); --slow:var(--yellow); --drop:var(--red); --off:#A1A1AA;
+  --tip-bg:#FFFFFF; --tip-t:#18181B;
+  --r-card:12px; --r-in:8px; --r-ctl:8px; --r-pill:8px; --ctl:32px;
+}
+:root[data-redesign][data-theme="dark"] .nv{
+  --page:#000000; --tile:#111111; --inset:#181818; --hair:rgba(255,255,255,.08); --hair-2:rgba(255,255,255,.14);
+  --lift:0 0 0 1px var(--hair); --lift-h:0 0 0 1px var(--hair-2); --pop:0 0 0 1px var(--hair-2), 0 16px 40px -8px rgba(0,0,0,.8);
+  --track:#1F1F1F; --dot-idle:#1F1F1F; --off:#525252;
+  --tip-bg:#111111; --tip-t:#F5F5F5;
+}
+@media (max-width:760px){ :root[data-redesign] .nv{--ctl:36px} }
+
+/* surfaces: cards are a 1 px border on the card tone, 12 px corners */
+[data-redesign] .card,[data-redesign] :is(#v-clients,#v-topo,#v-flows) .card,[data-redesign] .keycard,[data-redesign] .dlgc{border-radius:12px}
+[data-redesign] :is(#v-clients,#v-topo,#v-flows) .card{box-shadow:0 0 0 1px var(--line), 0 1px 2px rgba(0,0,0,.04)}
+[data-redesign][data-theme="dark"] :is(#v-clients,#v-topo,#v-flows) .card{box-shadow:0 0 0 1px var(--line)}
+[data-redesign] .nv .kv > div,[data-redesign] .nv .hb2 > div{border-top:0}
+[data-redesign] .nv .kv > div{min-height:36px}
+
+/* chrome: top bar on the canvas tone; bottom floating GlassOS dock */
+[data-redesign] .top{background:var(--page)}
+[data-redesign] .rail{background:rgba(255,255,255,.74); -webkit-backdrop-filter:blur(16px) saturate(180%); backdrop-filter:blur(16px) saturate(180%); border:1px solid rgba(17,24,39,.09); box-shadow:0 12px 32px -8px rgba(15,23,42,.20), inset 0 1px 0 rgba(255,255,255,.72)}
+[data-redesign][data-theme="dark"] .rail{background:rgba(24,25,28,.76); border-color:rgba(255,255,255,.14); box-shadow:0 14px 36px -8px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.08)}
+[data-redesign] .rail button{border-radius:13px; color:var(--t2)}
+[data-redesign] .rail button:hover{background:rgba(17,24,39,.06); color:var(--t1); transform:translateY(-4px) scale(1.14)}
+[data-redesign][data-theme="dark"] .rail button:hover{background:rgba(255,255,255,.10)}
+[data-redesign] .rail button.on{background:var(--blue-soft); color:var(--blue); box-shadow:inset 0 0 0 1px rgba(0,111,255,.14)}
+[data-redesign][data-theme="dark"] .rail button.on{background:var(--blue-soft); color:var(--blue); box-shadow:inset 0 0 0 1px rgba(74,149,255,.22)}
+
+/* buttons: outline is the default (border-input, card fill, a hairline of shadow); primary is the one blue fill */
+[data-redesign] .btn,[data-redesign] .nv .btn2.ghost,[data-redesign] .nv .icbtn,[data-redesign] .nv .xpill{border-radius:8px; border:1px solid var(--line-2); background:var(--card); color:var(--t1);
+  box-shadow:0 1px 2px rgba(0,0,0,.05); font-weight:500}
+[data-redesign] .nv :is(.btn2.ghost,.icbtn,.xpill){border:0; background:var(--tile); box-shadow:inset 0 0 0 1px var(--hair-2), 0 1px 2px rgba(0,0,0,.05)}
+[data-redesign][data-theme="dark"] .btn,[data-redesign][data-theme="dark"] .nv :is(.btn2.ghost,.icbtn,.xpill){background:rgba(255,255,255,.035); box-shadow:inset 0 0 0 1px var(--hair-2)}
+[data-redesign][data-theme="dark"] .btn{box-shadow:none}
+[data-redesign] .btn:hover,[data-redesign] .nv :is(.btn2.ghost,.icbtn,.xpill):hover{background:var(--soft)}
+[data-redesign][data-theme="dark"] .btn:hover,[data-redesign][data-theme="dark"] .nv :is(.btn2.ghost,.icbtn,.xpill):hover{background:rgba(255,255,255,.07)}
+[data-redesign] .btn.pri,[data-redesign] .nv .btn2:not(.ghost){border-radius:8px; border:1px solid var(--blue); background:var(--blue); color:#fff;
+  box-shadow:inset 0 1px rgba(255,255,255,.16), 0 1px 2px rgba(27,78,216,.24)}
+[data-redesign] .btn.pri:hover,[data-redesign] .nv .btn2:not(.ghost):hover{background:color-mix(in srgb, var(--blue) 90%, var(--page)); opacity:1}
+[data-redesign] .btn.pri{height:32px}
+[data-redesign] .nv .btn2:not(.ghost){border:0}
+[data-redesign] .btn.dng,[data-redesign] .nv .btn2.ghost.dng{color:var(--red-t)}
+[data-redesign] .btn.dngf{background:var(--red); border-color:var(--red); color:#fff; box-shadow:none} [data-redesign] .btn.dngf:hover{background:var(--red)}
+[data-redesign] .btn.dng:hover,[data-redesign] .nv .btn2.ghost.dng:hover{background:color-mix(in srgb, var(--red) 6%, var(--card))}
+[data-redesign] .btn:disabled,[data-redesign] .nv .btn2:disabled{opacity:.64}
+[data-redesign] :is(.btn,.nv .btn2,.nv .icbtn,.nv .xpill,.nv .chip,.rail button):focus-visible{outline:2px solid var(--blue); outline-offset:1px}
+
+/* toggle groups: filter chips and tabs sit plain; the selected one is the card tone with a border, as t3's pressed toggle */
+[data-redesign] .nv .chip,[data-redesign] .nv .fw .card2 .chip{height:32px; border-radius:8px; background:none; box-shadow:none; color:var(--t2); font-weight:500}
+[data-redesign] .nv .chip:hover,[data-redesign] .nv .fw .card2 .chip:hover{background:var(--soft); box-shadow:none; color:var(--t1)}
+[data-redesign] .nv .chip.on,[data-redesign] .nv .fw .card2 .chip.on{background:var(--tile); color:var(--t1); font-weight:500; box-shadow:inset 0 0 0 1px var(--hair-2), 0 1px 2px rgba(0,0,0,.05)}
+[data-redesign][data-theme="dark"] .nv .chip.on,[data-redesign][data-theme="dark"] .nv .fw .card2 .chip.on{background:rgba(255,255,255,.07); box-shadow:inset 0 0 0 1px var(--hair-2)}
+[data-redesign] .nv :is(.seg2,.wsel,.ptabs){border-radius:8px; background:var(--soft); padding:2px}
+[data-redesign] .nv :is(.seg2 button,.wsel span,.ptabs button){border-radius:6px}
+[data-redesign] .nv .seg2 button[aria-pressed="true"]{background:var(--tile); box-shadow:0 0 0 1px var(--hair), 0 1px 2px rgba(0,0,0,.06)}
+[data-redesign][data-theme="dark"] .nv .seg2 button[aria-pressed="true"]{background:#2A2A2A; box-shadow:none}
+[data-redesign] #v-clients .tabsx button{border-radius:8px}
+[data-redesign] #v-clients .tabsx button.on{background:var(--card); box-shadow:0 0 0 1px var(--line-2), 0 1px 2px rgba(0,0,0,.05); font-weight:500; color:var(--t1)}
+[data-redesign][data-theme="dark"] #v-clients .tabsx button.on{background:rgba(255,255,255,.07); box-shadow:none}
+
+/* switches: primary blue when on, the input tone when off */
+[data-redesign] .sw i,[data-redesign] .nv .sw i{background:var(--line-2)}
+[data-redesign] .sw input:checked+i,[data-redesign] .nv .sw input:checked+i{background:var(--blue)}
+[data-redesign][data-theme="dark"] .sw i{background:rgba(255,255,255,.18)}
+
+/* inputs: 8 px, border-input, card fill; focus is the blue border plus a soft blue ring */
+[data-redesign] :is(.field,.search,.nv .xin,.nv .chipin,#v-logs .srch){border-radius:8px; border:1px solid var(--line-2); background:var(--card); box-shadow:0 1px 2px rgba(0,0,0,.04); color:var(--t1)}
+[data-redesign][data-theme="dark"] :is(.field,.search,.nv .xin,.nv .chipin,#v-logs .srch){background:rgba(255,255,255,.035); box-shadow:none}
+[data-redesign] :is(.field,.nv .xin,.nv .chipin):focus-visible,[data-redesign] :is(.search,#v-logs .srch):focus-within{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px var(--blue-fill)}
+[data-redesign] .nv .xin[aria-invalid="true"]{border-color:var(--red)}
+
+/* badges: 6 px, tinted fill at 8 % (16 % dark) with the stronger text tone */
+[data-redesign] :is(.tag,.nv .beta,#v-logs .tagx,#v-sync .lv){border-radius:6px; font-weight:500}
+[data-redesign] .nv .beta{background:var(--blue-soft); color:var(--blue)}
+[data-redesign] .tag{background:var(--soft); color:var(--t2); box-shadow:inset 0 0 0 1px var(--line)}
+
+/* tables: 12 px medium heads in the foreground tone, a border under every row, a muted hover */
+[data-redesign] th,[data-redesign] .nv th{font-size:12px; font-weight:500; color:var(--t3)}
+[data-redesign] tbody tr:hover > td{background:color-mix(in srgb, var(--soft) 60%, transparent)}
+
+/* popovers: tooltips and menus are the card tone with a border, not an inverted slab */
+[data-redesign] .nv.xtip{border-radius:6px; box-shadow:0 0 0 1px var(--hair-2), 0 6px 16px -6px rgba(0,0,0,.18); font-size:12px}
+[data-redesign] .nv.menu{border-radius:8px}
+
+/* the older pages' pills: buttons, search and chips are 8 px; tags and the You marker are badges */
+[data-redesign] :is(#v-clients,#v-topo,#v-flows) :is(.btn,.chipx,.search){border-radius:8px}
+[data-redesign] :is(#v-clients,#v-topo,#v-flows) .tag{border-radius:6px}
+[data-redesign] .pill{border-radius:6px}
+[data-redesign] .you{border-radius:6px; padding:3px 5px; background:var(--blue-soft); color:var(--blue)}
+
+/* Devices, Topology and Live set their own surface tokens; give them the same ones */
+:root[data-redesign] :is(#v-clients,#v-topo,#v-flows){--card:#FFFFFF; --soft:#F4F4F5; --line:#E4E4E7; --line-2:#D4D4D8;
+  --lift:0 0 0 1px var(--line), 0 1px 2px rgba(0,0,0,.04); background:var(--page)}
+:root[data-redesign][data-theme="dark"] :is(#v-clients,#v-topo,#v-flows){--card:#111111; --soft:#1A1A1A; --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14);
+  --lift:0 0 0 1px var(--line); background:var(--page)}
+/* the dark primary on the newer pages was a light grey slab; it is the blue fill here too */
+:root[data-redesign] .nv .btn2:not(.ghost){background:var(--blue); color:#fff}
+:root[data-redesign] .nv .btn2:not(.ghost):hover{background:color-mix(in srgb, var(--blue) 90%, var(--page))}
+
+/* phone floating dock keeps the selected pill tint + dot */
+@media (max-width:600px){
+  [data-redesign] .rail button:hover{transform:none}
+  [data-redesign] .rail button.on,[data-redesign][data-theme="dark"] .rail button.on{background:var(--blue-soft); color:var(--blue)}
+}
+
+/* data: one blue family for charts, maps and ramps (--viz), a lighter step of the primary; --blue stays for actions */
+:root[data-redesign] .nv,:root[data-redesign] #v-dash,:root[data-redesign] #v-clients{--viz:#3B82F6; --pin:var(--viz); --pin-soft:#BFDBFE; --cat-1:var(--viz);
+  --seq-1:#DBEAFE; --seq-2:#93C5FD; --seq-3:#3B82F6; --seq-4:#1D4ED8}
+:root[data-redesign][data-theme="dark"] .nv,:root[data-redesign][data-theme="dark"] #v-dash,:root[data-redesign][data-theme="dark"] #v-clients{--viz:#60A5FA; --pin-soft:#1E3A8A; --seq-1:#172554; --seq-2:#1E3A8A; --seq-3:#2563EB; --seq-4:#60A5FA}
+[data-redesign] .nv :focus-visible{outline-color:var(--blue) !important}   /* focus is an action colour, not the data blue */
+
+/* one checkbox colour, the primary */
+[data-redesign] input[type=checkbox],[data-redesign] #v-remote :is(.ck,.rck) input{accent-color:var(--blue)}
+
+/* disabled is one opacity everywhere */
+[data-redesign] .nv .meas .btn2:disabled,[data-redesign] #v-sync .acts .btn2[disabled],[data-redesign] #v-remote .btn2:disabled{opacity:.64}
+
+/* Sync: a chosen destination or level is the selected toggle item (border + quiet fill), not a blue slab */
+[data-redesign] #v-sync :is(.sk,.lvl).on{background:var(--soft); box-shadow:inset 0 0 0 1px var(--line-2)}
+
+/* Devices: secondary actions (Rename, Connections...) are standard outline buttons */
+[data-redesign] #v-clients .btn:not(.pri):not(.dngf){border:1px solid var(--line-2); background:var(--card); box-shadow:0 1px 2px rgba(0,0,0,.05)}
+[data-redesign][data-theme="dark"] #v-clients .btn:not(.pri):not(.dngf){background:rgba(255,255,255,.035); box-shadow:none}
+[data-redesign] #v-clients .btn:not(.pri):not(.dngf):not([disabled]):hover{background:var(--soft); box-shadow:none}
+[data-redesign] #v-clients .tabsx button:not(.on){border-color:transparent; background:none; box-shadow:none}
+
+/* the You marker floating on a tile is a solid primary badge (a tint would sink into the icon) */
+[data-redesign] .nv .tile .you{border-radius:6px; background:var(--blue); color:#fff}
+
+/* Header: the lookout switcher. Only there when other lookouts were found on the network; alone, the title stays plain text.
+   Its own height and focus ring match the icon buttons beside it; a long name ends in an ellipsis at about 320px. */
+[data-redesign] .top{min-width:0}
+[data-redesign] .brand.nodesw{overflow:visible; padding:0 8px}
+[data-redesign] .brand .bsw{display:inline-flex; align-items:center; gap:6px; min-width:0; max-width:min(320px, 100%); height:32px; padding:0 8px 0 10px; border:0; border-radius:8px; background:none;
+  color:var(--t2); font:inherit; font-weight:600; letter-spacing:inherit; cursor:pointer}
+[data-redesign] .brand .bsw > span{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+[data-redesign] .brand .bsw .chev{flex:none; width:12px; height:12px; margin-left:-2px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; color:var(--t3)}
+[data-redesign] .brand .bsw:hover,[data-redesign] .brand .bsw[aria-expanded="true"]{background:var(--hover); color:var(--t1)}
+[data-redesign] .brand .bsw:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+[data-redesign] .logo.mark{display:none}
+@media (max-width:600px){
+  /* phones hide the title. With the switcher the wordmark gives way to its mark (its first letter, .logo.mark), so a
+     name of about 20 characters fits at 390px and 16 at 360px before it ends in an ellipsis */
+  [data-redesign] .top.hasw .logo:not(.mark){display:none}
+  [data-redesign] .top.hasw .logo.mark{display:block; margin-right:0; padding:0 4px 0 16px}
+  [data-redesign] .brand.nodesw{display:flex; flex:0 1 auto; min-width:0; justify-content:flex-start; padding:0 0 0 4px}
+  [data-redesign] .brand .bsw{height:38px; max-width:100%}
+}
+/* the switcher's menu: each row a link to that lookout's dashboard. A name wraps to two lines at most (the whole name is in
+   the tooltip then); under it what it is and its address (never broken), and for one that stopped answering, that. Taller
+   than other menus (a home may have many access points); a longer list still ends half way through a row (insights.js) */
+[data-redesign] .nv.menu[data-kind="nodes"]{width:max-content; min-width:240px; max-width:min(420px, calc(100vw - 16px)); max-height:min(640px, calc(100dvh - 120px))}
+[data-redesign] .nv.menu a[role="menuitem"]{display:flex; align-items:flex-start; gap:var(--s2); width:100%; min-height:36px; padding:7px 10px; box-sizing:border-box; border-radius:var(--r-ctl);
+  color:var(--t1); text-decoration:none; font:inherit; cursor:pointer}
+[data-redesign] .nv.menu a[role="menuitem"] .mic{margin-top:1px}
+[data-redesign] .nv.menu a[role="menuitem"]:hover{background:var(--inset)}
+[data-redesign] .nv.menu a[role="menuitem"]:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+[data-redesign] .nv.menu a[role="menuitem"].on{font-weight:500}
+[data-redesign] .nv.menu a[role="menuitem"].on .ck{visibility:visible}
+[data-redesign] .nv.menu a[role="menuitem"] .ck{align-self:center}
+[data-redesign] .nv.menu a[role="menuitem"] > span:not(.mic){display:grid; min-width:0; flex:1}
+[data-redesign] .nv.menu a[role="menuitem"] .mt{display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; overflow-wrap:anywhere; line-height:18px}
+[data-redesign] .nv.menu a[role="menuitem"] small{display:block; margin-top:4px; font-size:var(--fs-cap, 12px); line-height:16px; color:var(--t3); white-space:normal; overflow-wrap:break-word; font-weight:400}
+[data-redesign] .nv.menu a[role="menuitem"] .nw,[data-redesign] #sPeers .nw{white-space:nowrap}
+/* a state line with its glyph, as in Settings (.itx: a wrapped line starts under the text) */
+[data-redesign] .nv.menu a[role="menuitem"] small.itx{display:flex}
+[data-redesign] .nv.menu a[role="menuitem"] .mst.slow{color:var(--yellow-t)}
+/* one that stopped answering reads as out of reach: its name, icon and lines all muted */
+[data-redesign] .nv.menu a[role="menuitem"].quiet .mt,[data-redesign] .nv.menu a[role="menuitem"].quiet .mic{color:var(--t3)}
+@media (max-width:600px){ [data-redesign] .nv.menu a[role="menuitem"]{min-height:44px} }
+/* Settings, Other lookouts: the rows of Blocked devices. A name wraps to two lines at most; under it what it is and its
+   address; then its state lines with their glyphs, as Access points has them (not answering, gone, and another address
+   answering as the same box: yellow on a box not in the menu). Yours first: the ones in the menu, then the ones gone
+   (muted, Remove only); the others follow the line "Not in the menu". Add to menu (or "Use this address") or Remove
+   from menu, then Open; on a phone the buttons go under the text. The boxes turned away from a full list follow the
+   line that says so, in the same rows */
+[data-redesign] #v-settings .rows .who small{margin-top:4px}
+[data-redesign] #sPeers .rows .dm{white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow-wrap:anywhere}
+[data-redesign] #sPeers .rows small{overflow-wrap:break-word}
+[data-redesign] #sPeers .rows small.pst{color:var(--t2)}
+[data-redesign] #sPeers .rows small.pst.slow{color:var(--yellow-t)}
+[data-redesign] #sPeers .rows li.quiet .dm,[data-redesign] #sPeers .rows li.quiet .sq{color:var(--t3)}
+[data-redesign] #sPeers .pact{display:flex; flex:none; align-items:center; gap:8px}
+[data-redesign] #sPeers .pact .btn2{white-space:normal; text-align:center}
+/* Add to menu and Remove from menu start at one edge down the column: the first button is as wide as "Remove from menu"
+   (148px at 13px), and a row with no Open (a box no longer found) keeps Open's room */
+[data-redesign] #sPeers .pact > .btn2:first-child{min-width:11.5em}
+[data-redesign] #sPeers .pact .pgap{visibility:hidden}
+[data-redesign] #sPeers .paway,[data-redesign] #sPeers .pmiss{border-top:1px solid var(--hair)}
+[data-redesign] #sPeers #pList[hidden] + .pmiss{border-top:0}   /* first under the line above the rows, which has its own */
+[data-redesign] #sPeers .pintro{margin:0; padding:12px 0; color:var(--t2); border-bottom:1px solid var(--hair)}
+[data-redesign] #sPeers .pmore{padding:4px 0 14px; border-top:1px solid var(--hair); padding-top:12px}
+[data-redesign] #sPeers .nod{border-top:1px solid var(--hair)}
+[data-redesign] #sPeers #pUnH{padding-bottom:0}   /* the group's title, close over its rows */
+@media (max-width:600px){
+  [data-redesign] #sPeers .rows > li{flex-wrap:wrap; row-gap:10px}
+  [data-redesign] #sPeers .rows .who{flex:1 1 100%}
+  [data-redesign] #sPeers .pact{margin-left:44px; flex-wrap:wrap; row-gap:8px; max-width:calc(100% - 44px)}
+}
+/* the sign-in box names the box it signs in to (its hello), so one lookout's box is told from another's */
+[data-redesign] .keycard .kwho{margin-top:-8px; color:var(--t2); overflow-wrap:anywhere}
+/* Access points (nodes[]). Overview: one row each, its name and address on the left, whether it answers and its delay
+   (or when it last answered) on the right; a card only once one is named. Settings: the rows of Other lookouts with
+   Rename and Remove, an intro while the list is empty, and Add under the rows. Topology: one that does not answer is
+   muted. The Add form: a label over each control. */
+[data-redesign] #cardAp .aprows{list-style:none; margin:0; padding:0; display:grid}
+[data-redesign] #cardAp .aprows > li{display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--hair); min-width:0}
+[data-redesign] #cardAp .aprows > li:first-child{border-top:0; padding-top:2px}
+[data-redesign] #cardAp .aprows > li:last-child{padding-bottom:0}
+[data-redesign] #cardAp .sq{width:32px; height:32px; border-radius:8px; background:var(--inset); display:grid; place-items:center; color:var(--t2); flex:none}
+[data-redesign] #cardAp .apn{display:grid; gap:4px; min-width:0; flex:1}
+[data-redesign] #cardAp .apn b{font-weight:500; line-height:18px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+[data-redesign] #cardAp small{color:var(--t3); font-size:var(--fs-cap, 12px); line-height:16px}
+[data-redesign] #cardAp .apn small{overflow:hidden; text-overflow:ellipsis}
+[data-redesign] #cardAp .aps{display:grid; gap:4px; justify-items:end; text-align:right; flex:0 1 auto; min-width:0; max-width:55%; line-height:18px}   /* a long state ("Answers over HTTPS only") wraps; the address keeps its room */
+/* the device page: marking it as an access point is a quiet line under the actions, not another button */
+[data-redesign] #detail .apmk{margin:-8px 0 0; padding:0 20px 8px; color:var(--t3); font-size:var(--fs-cap, 12px); line-height:18px}
+[data-redesign] #detail .apmk .linkbtn{color:var(--blue); font-size:inherit; line-height:inherit; padding:0; min-height:32px; height:auto; display:inline-flex; align-items:center; vertical-align:middle}
+[data-redesign] #detail .devprivacy{display:grid; gap:12px}
+[data-redesign] #detail .devprivacy-row{display:flex; align-items:center; justify-content:space-between; gap:16px}
+[data-redesign] #detail .devprivacy-row + .devprivacy-row{border-top:1px solid var(--line); padding-top:12px}
+[data-redesign] #detail .devprivacy p{margin:4px 0 0; color:var(--t2); font-size:var(--fs-cap,12px); line-height:1.4}
+[data-redesign] #detail .devprivacy :is(.btn,.sw){flex:none}
+@media (max-width:760px){ [data-redesign] #detail .apmk .linkbtn{min-height:36px} }
+[data-redesign] #cardAp li.down .apn b,[data-redesign] #cardAp li.down .sq{color:var(--t3)}
+[data-redesign] #topo .node.apdown .nt,[data-redesign] #topo .node.apdown .ns{fill:var(--t3)}
+/* the update dialog (update.js): the command to run with Copy beside it, and its states */
+[data-redesign] #updDlg{width:min(560px,calc(100vw - 32px)); --ok:var(--green); --slow:var(--yellow); --drop:var(--red); --off:#A1A1AA}
+:root[data-redesign][data-theme="dark"] #updDlg{--off:#525252}
+[data-redesign] #updDlg .apcmd{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; align-items:start}
+[data-redesign] #updDlg pre{margin:0; padding:8px 12px; border-radius:8px; background:var(--soft); box-shadow:inset 0 0 0 1px var(--line); font:12px/18px var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); color:var(--t1); white-space:pre-wrap; overflow-wrap:anywhere; max-height:240px; overflow:auto; user-select:all}
+[data-redesign] #updDlg pre.wait{color:var(--t2); font:inherit; line-height:18px; user-select:none}
+[data-redesign] #updDlg .apcmd .btn{height:32px; min-width:0}
+[data-redesign] #updDlg .apsres{color:var(--t1); line-height:18px}
+[data-redesign] #updDlg .si{width:14px; height:14px; display:block; flex:none}
+[data-redesign] #updDlg .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+[data-redesign] #updDlg .itx{display:flex; align-items:flex-start} [data-redesign] #updDlg .itx > .gl{display:inline-flex; flex:none; margin:2px 6px 0 0} [data-redesign] #updDlg .itx > span{min-width:0}
+[data-redesign] #updDlg .dlgb{flex-wrap:wrap; align-items:center}
+[data-redesign] #updDlg .dlgb .grow{flex:1}
+[data-redesign] #updDlg .dlgb .btn{min-width:0}
+/* Wi-Fi: the access points that share their devices, each one's radios with the devices on each */
+[data-redesign] #v-radios .a-aps{grid-column:1 / -1}
+[data-redesign] #v-radios .apgrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr)); gap:var(--s5) var(--s6, 32px)}
+[data-redesign] #v-radios .apb{display:grid; gap:var(--s3); align-content:start; min-width:0}
+[data-redesign] #v-radios .aph{display:flex; align-items:center; gap:12px; min-width:0}
+[data-redesign] #v-radios .aph .sq{width:32px; height:32px; border-radius:8px; background:var(--inset); display:grid; place-items:center; color:var(--t2); flex:none}
+[data-redesign] #v-radios .aph .apn{display:grid; gap:4px; min-width:0}
+[data-redesign] #v-radios .aph .apn b{font-weight:600; line-height:18px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+[data-redesign] #v-radios .aph small{color:var(--t2); font-size:var(--fs-cap, 12px); line-height:16px}
+[data-redesign] #v-radios .apr{display:grid; gap:var(--s2); border-top:1px solid var(--hair); padding-top:var(--s3); min-width:0}
+[data-redesign] #v-radios .apr > .k{display:flex; justify-content:space-between; align-items:baseline; gap:var(--s3); line-height:18px; min-width:0}
+[data-redesign] #v-radios .apr > .k b{font-weight:600}
+[data-redesign] #v-radios .apr .note{white-space:nowrap}
+[data-redesign] #v-radios .busy{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s3); align-items:center; border-radius:6px}
+[data-redesign] #v-radios .busy .bar{height:6px; border-radius:999px; background:var(--track)}
+[data-redesign] #v-radios .busy .bar b{display:block; height:100%; border-radius:999px}
+[data-redesign] #v-radios .busy .bk{font-size:var(--fs-cap, 12px); line-height:16px; color:var(--t2); white-space:nowrap; font-variant-numeric:tabular-nums}
+[data-redesign] #v-radios .apb > .note,[data-redesign] #v-radios .apr > .note{margin:0; color:var(--t3)}
+[data-redesign] #v-radios .dtab .grp{display:block; font-size:var(--fs-cap, 12px); line-height:16px; font-weight:600; color:var(--t2); padding:var(--s4) 0 var(--s2); border-top:1px solid var(--hair)}
+[data-redesign] #v-radios .dtab .hd + .grp{border-top:0; padding-top:0}
+
+/* Roaming. Devices: the 24-hour chart's signal on each access point (a colour each, labelled dBm lines), and the Roaming
+   card: today's moves in a sentence, then the moves of the last 24 h */
+[data-redesign] #v-clients .ln-r{fill:none; stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round; vector-effect:non-scaling-stroke}
+[data-redesign] #v-clients .health .dot{stroke-width:5; stroke-linecap:round}   /* a lone reading */
+[data-redesign] #v-clients .health .gl{fill:none; stroke:var(--line); stroke-width:1; vector-effect:non-scaling-stroke}
+[data-redesign] #v-clients .health .sgy{position:absolute; left:0; padding:1px 4px 0 0; background:var(--card); color:var(--t3); font-size:11px; line-height:13px; font-variant-numeric:tabular-nums; white-space:nowrap; pointer-events:none}
+[data-redesign] #v-clients .rmcard{padding-bottom:16px}
+[data-redesign] #v-clients .rmsum{margin:8px 20px 0; line-height:20px; color:var(--t1)}
+[data-redesign] #v-clients .rmhint{margin:4px 20px 0; line-height:18px}
+[data-redesign] #v-clients .rmt{list-style:none; margin:12px 20px 0; padding:0}
+[data-redesign] #v-clients .rmt li{display:grid; grid-template-columns:72px minmax(0,1fr); gap:12px; padding:8px 0; border-top:1px solid var(--line)}
+[data-redesign] #v-clients .rmt time{color:var(--t3); font-size:12px; line-height:18px; font-variant-numeric:tabular-nums}
+[data-redesign] #v-clients .rmt b{display:block; font-weight:500; line-height:18px}
+[data-redesign] #v-clients .rmt div > span{display:block; margin-top:4px; color:var(--t2); font-size:12px; line-height:16px; font-variant-numeric:tabular-nums}
+[data-redesign] #v-clients .rmt .nw{white-space:nowrap}
+[data-redesign] #v-clients .rmall{margin:8px 20px 0}
+/* Wi-Fi: today's moves, in and out of each access point and the devices that move most */
+[data-redesign] #v-radios .a-roam{grid-column:1 / -1}
+[data-redesign] #v-radios .rmgrid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:var(--s4) var(--s6, 24px)}
+@media (max-width:700px){ [data-redesign] #v-radios .rmgrid{grid-template-columns:minmax(0,1fr)} }
+[data-redesign] #v-radios .rmcol{min-width:0}
+[data-redesign] #v-radios .rmcol h3{margin:0 0 var(--s2); font-size:var(--fs-cap, 12px); line-height:16px; font-weight:600; color:var(--t2)}
+[data-redesign] #v-radios .rmrow{display:flex; justify-content:space-between; align-items:baseline; gap:var(--s3); padding:var(--s2) 0; border-top:1px solid var(--hair); line-height:18px; min-width:0}
+[data-redesign] #v-radios .rmrow b{font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+[data-redesign] #v-radios .rmrow .note{white-space:nowrap; font-variant-numeric:tabular-nums}
+[data-redesign] #v-radios .rmdev{display:grid; gap:4px; width:100%; padding:var(--s2) 0; border:0; border-top:1px solid var(--hair); background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; min-width:0}
+[data-redesign] #v-radios .rmdev .rmn{display:flex; align-items:center; gap:8px; min-width:0; line-height:18px}
+[data-redesign] #v-radios .rmdev .rmn .ic{display:grid; flex:none; color:var(--t2)}
+[data-redesign] #v-radios .rmdev .rmn b{font-weight:500; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+[data-redesign] #v-radios .rmdev .rmn .note{margin-left:auto; white-space:nowrap; font-variant-numeric:tabular-nums}
+[data-redesign] #v-radios .rmdev small{padding-left:24px; color:var(--t2); font-size:var(--fs-cap, 12px); line-height:16px}
+[data-redesign] #v-radios .rmdev:hover b{color:var(--blue)}
+[data-redesign] #v-radios .rmnone{margin:0}
+[data-redesign] #v-logs .kd.roam i{background:var(--off)}
+/* Show which devices are on it: the way lookout reads them (a device list sign-in, or lookout installed on it) */
+/* lookout on an access point paired with its main router (the feeder role): one line, no dashboard */
+[data-redesign] main.feeder{max-width:560px; margin:20vh auto 0; padding:0 16px; font-size:15px; line-height:1.5; color:var(--t1)}
+[data-redesign] main.feeder a{color:var(--blue)}
+
+/* Empty states, the same on every page: what is missing, one sentence on what fills it, and the one button, centred
+   in their card with the sentence kept to a readable width. A page with nothing yet (Insights, Map, Wi-Fi coverage,
+   Cloud sync, Remote, Access points, a device pane, Channels and Radios with nothing to show) gets room around it;
+   a card with nothing in it yet (Logs, Live connections, Networks nearby, an access point's Activity) a quieter line. */
+:root[data-redesign] :is(#insBody,#mapBody,#wifiBody,#remoteBody,#syncBody,#pfBody) > .wait,
+:root[data-redesign] #v-aps .card2.emp,
+:root[data-redesign] #detail > .dnone,
+:root[data-redesign] :is(#chSpec,#rBands > .card2) > .wait{max-width:none; display:grid; justify-items:center; align-content:center; text-align:center;
+  gap:var(--s2, 8px); padding:var(--s8, 32px) var(--s6, 24px); min-height:200px}
+:root[data-redesign] :is(#insBody,#mapBody,#wifiBody,#remoteBody,#syncBody,#pfBody) > .wait > *,
+:root[data-redesign] #v-aps .card2.emp > *,
+:root[data-redesign] #detail > .dnone > *,
+:root[data-redesign] :is(#chSpec,#rBands > .card2) > .wait > *{max-width:52ch; margin:0; text-wrap:pretty}
+:root[data-redesign] :is(#chSpec,#rBands > .card2):has(> .wait){display:grid; grid-template-rows:auto 1fr}
+:root[data-redesign] :is(#chSpec,#rBands > .card2) > .wait{min-height:160px; padding-top:var(--s4, 16px)}
+:root[data-redesign] #v-aps .card2.emp > .th{justify-content:center}
+:root[data-redesign] #v-aps .card2.emp > div:last-child{margin-top:var(--s2, 8px)}
+:root[data-redesign] #detail > .dnone b{font-size:var(--fs-title, 15px)}
+:root[data-redesign] #v-logs .lg2 .nod,
+:root[data-redesign] #v-clients .clist li.empty-li{place-items:center; justify-content:center; text-align:center; min-height:96px; padding:var(--s6, 24px) var(--s4, 16px)}
+:root[data-redesign] #v-logs .nod .note{max-width:44ch; text-wrap:pretty}
+:root[data-redesign] #v-flows #log td[colspan]{text-align:center; padding:var(--s8, 32px) var(--s4, 16px)}
+:root[data-redesign] #v-channels .empt{text-align:center; padding:var(--s6, 24px) var(--s4, 16px)}
+:root[data-redesign] #v-aps .emptn{margin:0; padding:var(--s4, 16px) 0; text-align:center; text-wrap:pretty}
+:root[data-redesign] #v-clients .clist li.netsnone .dnone{justify-items:center; text-align:center; margin:0 auto}
+:root[data-redesign] #v-clients .clist li.netsnone .linkbtn{justify-self:center}
+:root[data-redesign] #v-clients .icbtn:disabled{opacity:.64; cursor:default}
+:root[data-redesign] #v-clients .dirbar :is(.search,#fToggle,#cSort){height:34px; margin:0}
+:root[data-redesign] #v-clients .dirbar #cSort{border-radius:8px; padding-inline:10px; font:inherit}
+:root[data-redesign] #v-clients .deviceempty:not([hidden]){display:grid; justify-items:center; gap:var(--s2, 8px); text-align:center; color:var(--t2); padding:var(--s8, 32px) var(--s4, 16px)}
+:root[data-redesign] #v-clients .deviceempty b{color:var(--t1)}
+:root[data-redesign] #v-clients .deviceempty .btn{min-height:32px}
+:root[data-redesign] #v-flows #log td[colspan]{white-space:normal; font-size:13px; color:var(--t2)}
+:root[data-redesign] #v-flows .flowfilters{display:flex; gap:var(--s2, 8px); align-items:center}
+:root[data-redesign] #v-flows .flowfilters :is(.search,.field){height:32px; margin:0}
+:root[data-redesign] #v-flows .flowfilters .search{flex:1; min-width:0; max-width:264px}
+:root[data-redesign] #v-flows .flowfilters .field{width:auto; max-width:45%; padding-inline:8px; font:inherit}
+:root[data-redesign] #v-flows .flowempty{display:grid; justify-items:center; gap:var(--s2, 8px)}
+:root[data-redesign] #v-flows .flowempty b{color:var(--t1)}
+:root[data-redesign] #v-flows .flowempty .btn{min-height:32px}
+@media (max-width:760px),(pointer:coarse){
+  :root[data-redesign] #v-clients .listtools :is(.search,.field){height:36px}
+  :root[data-redesign] #v-clients .listtools :is(input,.field){font-size:16px}
+  :root[data-redesign] #v-clients .deviceempty .btn{min-height:36px}
+  :root[data-redesign] #v-flows .flowfilters :is(.search,.field){height:36px}
+  :root[data-redesign] #v-flows .flowfilters :is(input,.field){font-size:16px}
+  :root[data-redesign] #v-flows .flowempty .btn{min-height:36px}
+}
+
+/* Updates (update.js): the header's "Update available", shown only while a newer version is out and
+   not skipped in this browser; its release notes; Settings › Updates uses the shared rows */
+[data-redesign] .updbtn{display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px 0 10px; border:0; border-radius:8px; background:var(--blue-soft); color:var(--blue); font:inherit; font-size:13px; font-weight:500; line-height:18px; cursor:pointer; flex:none; white-space:nowrap}
+[data-redesign] .updbtn[hidden]{display:none}
+[data-redesign] .updbtn svg{width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; flex:none}
+[data-redesign] .updbtn:hover{background:var(--blue-fill)}
+[data-redesign] .updbtn:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+@media (max-width:600px){ [data-redesign] .updbtn{width:38px; height:38px; padding:0; justify-content:center; border-radius:50%} [data-redesign] .updbtn span{display:none} [data-redesign] .updbtn svg{width:18px; height:18px} }
+[data-redesign] #updDlg .updn{display:grid; gap:16px; align-content:start; max-height:min(28rem,calc(100dvh - 20rem)); min-height:6rem; overflow:auto; padding:12px 14px; border-radius:8px; box-shadow:inset 0 0 0 1px var(--line); overscroll-behavior:contain}
+[data-redesign] #updDlg .updn:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+[data-redesign] #updDlg .updr{display:grid; gap:6px}
+[data-redesign] #updDlg .updr h3{margin:0; font-size:14px; font-weight:600; line-height:20px; color:var(--t1)}
+[data-redesign] #updDlg .updr h3 .muted{font-weight:400}
+[data-redesign] #updDlg .updr h4{margin:4px 0 0; font-size:13px; font-weight:600; line-height:18px; color:var(--t1)}
+[data-redesign] #updDlg .updn p,[data-redesign] #updDlg .updr li{font-size:13px; line-height:19px; color:var(--t2)}
+[data-redesign] #updDlg .updr ul{margin:0; padding-left:18px; display:grid; gap:4px}
+[data-redesign] #updDlg .updn a{color:var(--blue)}
+[data-redesign] #updDlg code{font:12px/1 var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); padding:1px 4px; border-radius:4px; background:var(--soft); overflow-wrap:anywhere}
+[data-redesign] #updDlg .updhow{display:grid; gap:8px}
+[data-redesign] #updDlg .updhow > summary{cursor:pointer; color:var(--t2); font-size:13px; font-weight:500; line-height:20px; list-style:none; display:inline-flex; align-items:center; gap:8px; border-radius:4px; width:max-content}
+[data-redesign] #updDlg .updhow > summary::-webkit-details-marker{display:none}
+[data-redesign] #updDlg .updhow > summary::before{content:""; width:6px; height:6px; border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor; transform:rotate(-45deg); transition:transform .15s}
+[data-redesign] #updDlg .updhow[open] > summary::before{transform:rotate(45deg)}
+[data-redesign] #updDlg .updhow > summary:focus-visible{outline:2px solid var(--blue); outline-offset:2px}
+[data-redesign] #updDlg .updhow.solo > summary{display:none}
+[data-redesign] #updDlg .updrun{display:grid; gap:12px}
+[data-redesign] #updDlg .updrun[hidden],[data-redesign] #updDlg #updAsk[hidden],[data-redesign] #updDlg .updn[hidden]{display:none}
+[data-redesign] #updDlg .rsteps{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+[data-redesign] #updDlg .rsteps li{display:grid; grid-template-columns:16px minmax(0,1fr); gap:10px; align-items:start; font-size:13px; line-height:19px}
+[data-redesign] #updDlg .rsteps li > .si,[data-redesign] #updDlg .rsteps li > .spin,[data-redesign] #updDlg .rsteps li > .dot{margin-top:2px}
+[data-redesign] #updDlg .rsteps b{font-weight:500; display:block; color:var(--t1)}
+[data-redesign] #updDlg .rsteps small{display:block; color:var(--t2); font-size:12px; line-height:17px; margin-top:4px}
+[data-redesign] #updDlg .rsteps li:is(.s-pending,.s-skipped) b{color:var(--t3); font-weight:400}
+[data-redesign] #updDlg .spin{width:16px; height:16px; border-radius:50%; border:2px solid var(--line); border-top-color:var(--blue); animation:nvspin .9s linear infinite; display:block; box-sizing:border-box}
+[data-redesign] #updDlg .dot{width:16px; height:16px; display:grid; place-items:center}
+[data-redesign] #updDlg .dot::after{content:""; width:6px; height:6px; border-radius:50%; background:var(--off)}
+@media (prefers-reduced-motion:reduce){ [data-redesign] #updDlg .spin{animation-duration:3s} }
+[data-redesign] #updDlg .updrun .note{margin:0; font-size:13px; line-height:19px; color:var(--t2)}
+[data-redesign] #updDlg .updrun .rtech > summary{cursor:pointer; color:var(--t2); font-size:12px; font-weight:500; line-height:18px}
+[data-redesign] #updDlg .updrun .rtech[open] > summary{margin-bottom:8px}
+[data-redesign] #updDlg .updrun .mono{font:12px/17px var(--mono, ui-monospace, monospace); color:var(--t2); overflow-wrap:anywhere; max-height:12rem; overflow:auto}
+[data-redesign] #updDlg .updrun .mono > div + div{margin-top:4px}
+[data-redesign] #updDlg .updhow[hidden],[data-redesign] #updDlg .btn[hidden]{display:none}
+[data-redesign] #updDlg pre{overflow-wrap:normal; word-break:normal}   /* break the command at its spaces, never inside the address */
+@media (max-width:600px){ [data-redesign] #updDlg .apcmd{grid-template-columns:minmax(0,1fr)} [data-redesign] #updDlg .apcmd .btn{justify-self:end; height:36px} }
+/* the dialog never runs off the screen: the notes take what the rest leaves (phones place dialogs 14vh down) */
+[data-redesign] #updDlg .dlgc{display:flex; flex-direction:column; max-height:calc(100dvh - 32px); overflow:hidden}
+[data-redesign] #updDlg .dlgc > *{flex:none}
+[data-redesign] #updDlg .dlgc > .updn{flex:0 1 auto; max-height:28rem; min-height:4.5rem}
+@media (max-width:600px){ [data-redesign] #updDlg{margin-top:16px} }
+
+/* the confirm dialog's list of what a choice changes (ask({ list })) */
+[data-redesign] .dlgl{display:grid; grid-template-columns:auto 1fr; gap:8px 16px; margin:0; font-size:13px; line-height:1.4}
+[data-redesign] .dlgl[hidden]{display:none}
+[data-redesign] .dlgl dt{color:var(--t2)}
+[data-redesign] .dlgl dd{margin:0}
+@media (max-width:520px){[data-redesign] .dlgl{grid-template-columns:1fr; gap:4px} [data-redesign] .dlgl dd{margin-bottom:6px}}
+
+/* UI audit polish: calmer badges/filters, alignment & spacing */
+/* Dashboard Top devices: keep "You" pill inside the tile so it never crowds the row above */
+[data-redesign] .nv .tile{padding:10px 4px 8px}
+[data-redesign] .nv .tile .you{top:-4px; right:-6px; font-size:10px; line-height:14px; padding:0 5px}
+/* Radios Signal by device: ring highlight without floating "You" pill colliding with stacked dots */
+[data-redesign] .nv .pt.me{box-shadow:0 0 0 2px var(--blue)}
+[data-redesign] .nv .pt.me::after{display:none}
+/* Radios Devices on Wi-Fi: calm blue-soft "You" badge matching Devices instead of blinding white pill */
+[data-redesign] #v-radios .dtab .you{background:var(--blue-soft); color:var(--blue); font-weight:500; border-radius:6px; padding:2px 6px}
+/* Primary buttons in dark mode always keep crisp white text */
+[data-redesign] .btn.pri{color:#fff}
+/* Dashboard Ad blocker: keep DNS lookup metrics cleanly grouped under the description with a divider instead of a 100px blank void */
+[data-redesign] #adDuo{margin-top:var(--s2); padding-top:var(--s3); border-top:1px solid var(--hair)}
+/* Dashboard Wi-Fi health & Wi-Fi coverage advice: align status icons with first line of wrapped text */
+[data-redesign] #v-wifi .a-todo .inset.xr{align-items:flex-start}
+[data-redesign] #v-wifi .a-todo .inset.xr .si{margin-top:2px}
+/* Soften nested card borders inside cards (Dashboard crash note, Radios coverage note, Channels radar note) */
+[data-redesign] .nv .card2 .inset.xr{box-shadow:none; border:0; align-items:center}
+[data-redesign] .nv .card2 .inset.xr.act .btn2{align-self:center}
+[data-redesign] #v-radios .a-cov .btn2.end{width:100%; justify-content:center}
+/* Table header breathing room across Radios, Channels, Logs */
+[data-redesign] #v-radios .dtab .hd{padding-bottom:10px}
+[data-redesign] #v-logs .dtbl .hd{padding-bottom:10px}
+[data-redesign] #v-channels .hd{padding-bottom:10px}
+/* Devices filter sidebar & detail action separation */
+[data-redesign] #v-clients .fgroup{margin-bottom:0}
+[data-redesign] #v-clients .fgroup h4{margin:0 0 6px; font-size:11px; font-weight:600; letter-spacing:.02em; color:var(--t3)}
+[data-redesign] #v-clients .fgroup input[type=checkbox]{accent-color:var(--blue)}
+[data-redesign] #v-clients .clist .vpnl{margin-left:4px; padding:1px 5px; border-radius:4px; background:var(--soft); color:var(--t2); font-size:11px; line-height:14px; font-weight:500}
+[data-redesign] #v-clients .detail .btns{border-top:1px solid var(--line); padding-top:14px; margin-top:4px}
+/* Live connections: plain muted protocol text instead of a bordered pill on every row */
+[data-redesign] #v-flows td .tag{background:none; box-shadow:none; padding:0; color:var(--t2); font-family:var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size:11px; letter-spacing:.03em; font-weight:500}
+/* Logs: soften redundant Warning/Crash inline pills & keep Settings link clearly blue */
+[data-redesign] #v-logs .tagx{background:none; box-shadow:none; padding:0 4px 0 0; font-weight:600; font-size:12px}
+[data-redesign] #v-logs .nod .linkbtn.blue{color:var(--blue); font-weight:500}
+/* Cloud sync: soften nested card borders & calm strikethrough color on privacy guarantees */
+[data-redesign] #v-sync .sk.on{box-shadow:none; background:var(--soft)}
+[data-redesign] #v-sync .lvl{box-shadow:none; background:var(--inset)}
+[data-redesign] #v-sync .lvl.on{background:var(--soft); box-shadow:inset 0 0 0 1px var(--line-2)}
+[data-redesign] #v-sync .a-prev del{text-decoration-color:var(--t3); color:var(--t2)}
+/* Settings: native select control matching the shared 8px / 32px (36px phone) control tokens */
+:root[data-redesign] #v-settings .ssel{height:32px; min-width:190px; max-width:260px; padding:0 30px 0 10px; border-radius:8px; border:1px solid var(--line-2); font:inherit; font-size:13px; color:var(--t1); text-overflow:ellipsis;
+  appearance:none; -webkit-appearance:none; cursor:pointer; background:var(--card) no-repeat right 10px center / 10px 6px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2371717A' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-redesign][data-theme="dark"] #v-settings .ssel{background-color:rgba(255,255,255,.035)}
+:root[data-redesign] #v-settings .ssel:hover{background-color:var(--soft)}
+:root[data-redesign] #v-settings .ssel:focus-visible{outline:2px solid var(--blue); outline-offset:1px}
+:root[data-redesign] #v-settings .ssel:disabled{opacity:.64; cursor:default}
+@media (max-width:760px){
+  :root[data-redesign] #v-settings .ssel{height:36px; font-size:16px; width:100%; max-width:100%}
+}
+
