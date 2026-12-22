@@ -6,7 +6,7 @@
    - Supports subpath hosting (e.g. GitHub Pages /Lookout-Mxv/) and interactive MvX demo actions
      (reset_all / erase_history in session state). */
 (() => {
-const SNAP = 1797401655476;
+const SNAP = 1797964826921;
 const RealDate = Date, realFetch = window.fetch.bind(window);
 const off = SNAP - RealDate.now();
 class DemoDate extends RealDate {
@@ -115,7 +115,7 @@ window.fetch = async (input, init) => {
     }
     return reply(200, { ok: true });
   }
-  if (relPath === '/api/x' && op === 'hello') return reply(200, { version: '1.0.5.1', port: 8080, name: 'Lookout Demo', model: 'JioRouter AX6000', mode: 'router', lookout: 1, path: '/' });
+  if (relPath === '/api/x' && op === 'hello') return reply(200, { version: '1.0.6', port: 8080, name: 'Lookout Demo', model: 'JioRouter AX6000', mode: 'router', lookout: 1, path: '/' });
   if (relPath === '/api/x' && (op || 'state') === 'state') return reply(200, d.s[n++ % d.s.length]);
   // the exact address, else the same path and op with other parameters (another day, another from=)
   const hit = d.a[relPath + u.search] || Object.entries(d.a).find(([k]) => {
