@@ -160,13 +160,15 @@ addEventListener('DOMContentLoaded', () => {
 
 addEventListener('DOMContentLoaded', () => {
   const vst = document.createElement('style');
-  vst.textContent = `.lk-demo-ver{position:fixed;right:16px;bottom:16px;z-index:55;display:inline-flex;align-items:center;gap:8px;padding:6px 10px 6px 12px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(15,23,42,.12);box-shadow:0 8px 24px rgba(15,23,42,.14);font:600 12px/1 system-ui,-apple-system,sans-serif;color:#0f172a}
-  :root[data-theme="dark"] .lk-demo-ver{background:rgba(20,26,38,.88);border-color:rgba(255,255,255,.14);color:#e2e8f0}
-  .lk-demo-ver a{color:#2563eb;text-decoration:none;padding:4px 8px;border-radius:999px;background:rgba(37,99,235,.1);white-space:nowrap}
-  @media (max-width:767px){.lk-demo-ver{right:10px;bottom:84px;font-size:11px;padding:5px 8px 5px 10px;gap:6px}}`;
+  vst.textContent = `.lk-demo-ver{margin:14px auto 20px;width:fit-content;max-width:calc(100% - 24px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.11);box-shadow:0 2px 10px rgba(15,23,42,.06);font:500 11px/1.35 system-ui,-apple-system,sans-serif;color:#334155;text-align:center}
+  :root[data-theme="dark"] .lk-demo-ver{background:rgba(20,26,38,.88);border-color:rgba(255,255,255,.14);color:#cbd5e1}
+  .lk-demo-ver .lk-demo-sw{color:#2563eb;font-weight:600;text-decoration:none;padding:3px 8px;border-radius:999px;background:rgba(37,99,235,.1);white-space:nowrap}
+  .lk-demo-ver .lk-demo-link{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .lk-demo-ver .lk-demo-sep{opacity:.45}
+  @media (max-width:767px){.lk-demo-ver{margin:12px auto 96px;font-size:10.5px;padding:6px 10px}}`;
   document.head.appendChild(vst);
-  const pill = document.createElement('div');
-  pill.className = 'lk-demo-ver';
-  pill.innerHTML = '<span>Demo: v1.0.6</span><a href="../">Switch to v2.0.0</a>';
-  document.body.appendChild(pill);
+  const pill = document.createElement('footer');
+  pill.className = 'lk-demo-ver lk-demo-attr';
+  pill.innerHTML = '<span><b>Demo: v1.0.6</b></span><a class="lk-demo-sw" href="../">Switch to v2.0.0</a><span class="lk-demo-sep" aria-hidden="true">·</span><span>Original snapshot · <a class="lk-demo-link" href="https://github.com/TheRohit/lookout" target="_blank" rel="noopener">lookout by Rohit Meshram</a> · <a class="lk-demo-link" href="../LICENSE" target="_blank" rel="noopener">LICENSE</a></span>';
+  (document.querySelector('.app') || document.body).appendChild(pill);
 });

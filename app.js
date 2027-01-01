@@ -1234,8 +1234,8 @@ function drawHero() {
     <div><span class="k">Main router</span><span class="v sen tnum">${esc(u.gateway_ip4 || '—')}</span></div>
     <div><span class="k">This access point</span><span class="v sen tnum">${esc(u.ip4 || r.lan_ip || '—')}</span></div>`
     : `<div tabindex="0" data-tip="${since}"><span class="k">Data used today</span>${today}</div>
-    <div><span class="k">Online</span><span class="v tnum">${plural(D.devices.length, 'device')}${num(c) ? `, ${c >= 1e4 ? (c / 1e3).toFixed(1) + 'k' : c.toLocaleString()} conns` : ''}</span></div>
-    <div><span class="k">${ispTile(11)}${esc(ispName())}</span><span class="v"><a href="https://speed.cloudflare.com/" target="_blank" rel="noopener">Speedtest ↗</a></span></div>
+    <div><span class="k">Online</span><span class="v tnum" style="white-space:nowrap" title="${esc(`${plural(D.devices.length, 'device')}${num(c) ? `, ${c.toLocaleString()} open connections` : ''}`)}">${num(c) ? `${D.devices.length} · ${c >= 1e4 ? (c / 1e3).toFixed(1) + 'k' : c.toLocaleString()} conns` : plural(D.devices.length, 'device')}</span></div>
+    <div><span class="k" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(ispName())}">${ispTile(11)}${esc(ispName())}</span><span class="v" style="flex-shrink:0;white-space:nowrap"><a href="https://speed.cloudflare.com/" target="_blank" rel="noopener">Speedtest ↗</a></span></div>
     <div><span class="k">WAN IP</span><span class="v sen tnum">${esc(w.ip4 || '—')}</span></div>
     <div><span class="k">LAN IP</span><span class="v sen tnum">${esc(r.lan_ip || '—')}</span></div>`);
   put('hFoot', [r.firmware, r.soc].filter(Boolean).map(esc).join(' · '));
