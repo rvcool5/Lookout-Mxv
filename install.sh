@@ -194,9 +194,9 @@ case $kind in
   apk|ipk)
     where=/overlay; [ -d /overlay ] || where=/
     need=$(( size * 3 + RESERVE ))
-    if [ "$kind" = ipk ] && command -v opkg >/dev/null 2>&1 && opkg status lookout 2>/dev/null | grep -q 'Status:.* installed'; then
+    if [ "$kind" = ipk ] && have opkg && opkg status lookout 2>/dev/null | grep -q 'Status:.* installed'; then
       need=$(( size + RESERVE ))
-    elif [ "$kind" = apk ] && command -v apk >/dev/null 2>&1 && apk info -e lookout >/dev/null 2>&1; then
+    elif [ "$kind" = apk ] && have apk && apk info -e lookout >/dev/null 2>&1; then
       need=$(( size * 2 + RESERVE ))
     fi ;;
   *) where=$dir; while [ ! -d "$where" ]; do where=${where%/*}; [ -n "$where" ] || where=/; done
