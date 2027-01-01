@@ -5,6 +5,9 @@ All notable changes to lookout. Versions follow `packaging/VERSION`; the package
 
 ## 2.0.0 (2027-01-01)
 
+> **Modified fork.** Based on lookout by Rohit Meshram (https://github.com/TheRohit/lookout), licensed under MIT License with Attribution.
+> Location data (`geo.bin`) includes IP Geolocation by DB-IP (https://db-ip.com, CC BY 4.0) and iptoasn (https://iptoasn.com, PDDL). Not affiliated with or endorsed by the original author.
+
 Major portal release introducing customizable multi-page Bento layouts, router-level & per-device app blocking, a built-in OpenWrt admin suite, unified `LK_CHARTS`, redesigned VPN/Topology/Device Detail/Channel Analysis views, and full OpenWrt `24.10` (`opkg`/`.ipk`) + `25.12+` (`apk`/`.apk`) portability.
 
 > **Baseline carried forward from `v1.0.6`**: built-in `httpd.lua` web server, delta/SSE live updates, `.sen` privacy redaction, `#pfRedactChk` in-memory diagnostics redaction toggle, `Home country (auto)` timezone detection, and flat collector memory management.

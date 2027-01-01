@@ -36,7 +36,7 @@ jobs:
           mkdir -p /tmp/rel-assets
           cp dist/packages/25.12/lookout-*.apk dist/packages/25.12/luci-app-lookout-*.apk /tmp/rel-assets/
           cp dist/packages/24.10/lookout_*.ipk dist/packages/24.10/luci-app-lookout_*.ipk /tmp/rel-assets/
-          cp install.sh CHANGELOG.md packaging/VERSION /tmp/rel-assets/
+          cp install.sh CHANGELOG.md packaging/VERSION LICENSE router/www/jsqr-LICENSE.txt /tmp/rel-assets/
           (cd /tmp/rel-assets && sha256sum *.ipk *.apk install.sh > SHA256SUMS)
           echo "=== SHA256SUMS ==="
           cat /tmp/rel-assets/SHA256SUMS
@@ -54,6 +54,8 @@ jobs:
             /tmp/rel-assets/VERSION \
             /tmp/rel-assets/CHANGELOG.md \
             /tmp/rel-assets/SHA256SUMS \
+            /tmp/rel-assets/LICENSE \
+            /tmp/rel-assets/jsqr-LICENSE.txt \
             --clobber
 
       - name: Publish updated files to dist branch
@@ -65,8 +67,9 @@ jobs:
           git worktree add --orphan -b dist-update /tmp/dist-out
           cp /tmp/rel-assets/*.apk /tmp/rel-assets/*.ipk /tmp/rel-assets/install.sh \
              /tmp/rel-assets/VERSION /tmp/rel-assets/CHANGELOG.md /tmp/rel-assets/SHA256SUMS \
+             /tmp/rel-assets/LICENSE /tmp/rel-assets/jsqr-LICENSE.txt \
              /tmp/dist-out/
-          printf '# Lookout Mxv %s\n\nLatest release files for install.sh and the in-app updater.\n' "$V" > /tmp/dist-out/README.md
+          printf '# Lookout Mxv %s\n\nLatest release files for install.sh and the in-app updater.\n\nModified fork. Based on lookout by Rohit Meshram (https://github.com/TheRohit/lookout). Licensed under MIT License with Attribution (see LICENSE). Location data (geo.bin) includes IP Geolocation by DB-IP (https://db-ip.com, CC BY 4.0) and iptoasn (https://iptoasn.com, PDDL).\n' "$V" > /tmp/dist-out/README.md
           cd /tmp/dist-out
           git add -A
           git commit -m "dist: publish Lookout Mxv v${V} packages and OTA metadata"

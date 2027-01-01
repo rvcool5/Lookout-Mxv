@@ -10,12 +10,13 @@
   <img alt="Release" src="https://img.shields.io/badge/release-v2.0.0-2563eb?style=flat-square">
   <img alt="OpenWrt 24.10" src="https://img.shields.io/badge/OpenWrt-24.10%20(.ipk)-059669?style=flat-square">
   <img alt="OpenWrt 25.12+" src="https://img.shields.io/badge/OpenWrt-25.12%2B%20(.apk)-0d9488?style=flat-square">
-  <img alt="License" src="https://img.shields.io/badge/license-MIT-475569?style=flat-square">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT%20with%20Attribution-475569?style=flat-square">
 </p>
 
 <p align="center"><b>Lookout-Mxv v2.0.0 — A customizable Modern OS network portal, app blocker &amp; admin suite running directly on your OpenWrt router.</b><br>
 Real-time per-device speeds, router-level &amp; per-device app blocking, WireGuard VPN, topology, Wi-Fi &amp; channel tuning, diagnostics, and 30-day history.<br>
-100% local on the router. No cloud account, no external hardware, no tracking telemetry.</p>
+100% local on the router. No cloud account, no external hardware, no tracking telemetry.<br>
+<sub>Modified fork — Based on <a href="https://github.com/TheRohit/lookout">lookout by Rohit Meshram</a>. Not affiliated with or endorsed by the original author.</sub></p>
 
 <p align="center">
   <b><a href="https://rvcool5.github.io/Lookout-Mxv/">▶ Try Live Demo (v2.0.0)</a></b> ·
@@ -189,5 +190,8 @@ All screenshots below are generated exclusively from the **synthetic mock demo s
 
 ## Attribution & License
 
-- Built on upstream **[`TheRohit/lookout`](https://github.com/TheRohit/lookout)** (`PKG_MAINTAINER` credit preserved).
-- Licensed under the **MIT License** — see [LICENSE](LICENSE).
+- **Modified fork:** Lookout-Mxv is a modified version of the original project and is not affiliated with or endorsed by its author.
+- Based on **lookout** by **Rohit Meshram** (https://github.com/TheRohit/lookout).
+- Licensed under the **MIT License with Attribution** — see [LICENSE](LICENSE).
+- Location data (`geo.bin`) downloaded by `lookout geo update` includes **IP Geolocation by DB-IP** (https://db-ip.com, CC BY 4.0) and **iptoasn** (https://iptoasn.com, PDDL).
+- Client-side QR scanning uses `jsQR` (Apache License 2.0) — see [router/www/jsqr-LICENSE.txt](router/www/jsqr-LICENSE.txt).

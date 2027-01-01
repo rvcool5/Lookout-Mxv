@@ -30,7 +30,7 @@ PKG_NAME:=lookout
 PKG_VERSION:=$(strip $(shell cat $(CURDIR)/../../VERSION 2>/dev/null || echo 0.0.0))
 PKG_RELEASE:=1
 
-PKG_MAINTAINER:=TheRohit <26402685+TheRohit@users.noreply.github.com>
+PKG_MAINTAINER:=rvcool5
 PKG_LICENSE:=MIT
 PKG_LICENSE_FILES:=LICENSE
 
@@ -50,6 +50,7 @@ define Package/lookout
 endef
 
 define Package/lookout/description
+  Modified fork based on lookout by Rohit Meshram (https://github.com/TheRohit/lookout).
   lookout shows every device on the network, what it is doing right now, Wi-Fi
   health, DNS activity and history, from a web page served by the router itself.
   After install it waits in setup mode and records nothing until setup is done:
@@ -85,6 +86,9 @@ endef
 define Package/lookout/install
 	$(CP) $(PKG_BUILD_DIR)/root/. $(1)/
 	echo "$(PKG_VERSION)-r$(PKG_RELEASE)" > $(1)/usr/lib/lookout/VERSION
+	$(INSTALL_DIR) $(1)/usr/share/licenses/lookout
+	$(INSTALL_DATA) $(LOOKOUT_PACKAGING)/../LICENSE $(1)/usr/share/licenses/lookout/LICENSE
+	$(INSTALL_DATA) $(LOOKOUT_PACKAGING)/../router/www/jsqr-LICENSE.txt $(1)/usr/share/licenses/lookout/jsqr-LICENSE.txt
 endef
 
 # Upgrade: the default post-upgrade only starts the service, and procd leaves a running instance
@@ -110,6 +114,16 @@ define Package/lookout/prerm
 [ -n "$${IPKG_INSTROOT}" ] && exit 0
 /etc/init.d/lookout stop >/dev/null 2>&1
 [ "$${PKG_UPGRADE:-0}" = 1 ] && exit 0
+_p="$$PPID"
+for _i in 1 2 3; do
+	[ -r "/proc/$$_p/cmdline" ] || break
+	_cmd="$$(tr '\000' ' ' < "/proc/$$_p/cmdline" 2>/dev/null || true)"
+	case "$$_cmd" in
+		opkg\ install\ *|opkg\ upgrade\ *|opkg\ *\ install\ *|opkg\ *\ upgrade\ *|*/opkg\ install\ *|*/opkg\ upgrade\ *|*/opkg\ *\ install\ *|*/opkg\ *\ upgrade\ *|opkg\ *--force-reinstall*|*/opkg\ *--force-reinstall*) exit 0 ;;
+	esac
+	_p="$$(awk '/^PPid:/{print $$2}' "/proc/$$_p/status" 2>/dev/null || true)"
+	[ -n "$$_p" ] && [ "$$_p" -gt 1 ] 2>/dev/null || break
+done
 if [ -x /etc/init.d/lookout-prep ]; then
 	/etc/init.d/lookout-prep disable >/dev/null 2>&1 || true
 fi

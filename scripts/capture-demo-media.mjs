@@ -171,7 +171,7 @@ async function main() {
     wireErrors(mp, 'mobile');
     await mp.goto(`${base}/#overview`, { waitUntil: 'networkidle' });
     await waitHydrated(mp);
-    await navHash(mp, '#tools/vpn', 1200);
+    await navHash(mp, '#tools/vpn', 4500);
     await snap(mp, 'mobile-vpn.png');
 
     await navHash(mp, '#devices', 1000);

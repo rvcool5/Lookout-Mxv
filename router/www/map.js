@@ -261,7 +261,7 @@ function paint(force) {
     <canvas id="mCv" role="img" aria-label="Globe showing which countries this home's data goes to. Drag to turn it."></canvas>
     <div class="th"><h2>Where it goes</h2><span class="note">arcs from home, thicker for more data</span></div>
     <div class="gpins" id="mPins">${PINS.map((p, i) => `<div class="gp hid ${p.home ? 'home' : p.lab ? '' : 'sm2'}" tabindex="0" data-tip="${esc(p.tip)}"><span class="gdot"></span>${p.lab ? `<span class="lab">${p.lab}</span>` : ''}</div>`).join('')}</div>
-    <div class="v2-globe-foot"><div class="v2-globe-foot-top"><div class="behind" id="mBehind"></div><div class="ghint note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M7.5 8.5 4 12l3.5 3.5M16.5 8.5 20 12l-3.5 3.5"/></svg>Drag to turn</div></div><div class="credit"><a href="https://db-ip.com" target="_blank" rel="noopener">DB-IP</a> (CC BY 4.0) · Natural Earth · iptoasn · OurAirports</div></div>
+    <div class="v2-globe-foot"><div class="v2-globe-foot-top"><div class="behind" id="mBehind"></div><div class="ghint note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M7.5 8.5 4 12l3.5 3.5M16.5 8.5 20 12l-3.5 3.5"/></svg>Drag to turn</div></div><div class="credit">IP Geolocation by <a href="https://db-ip.com" target="_blank" rel="noopener">DB-IP</a> (CC BY 4.0) · Natural Earth · iptoasn · OurAirports</div></div>
   </div>
   <div class="card2 a-who">
     <div class="th"><h2>Who carries it</h2><span class="note">share of data</span></div>

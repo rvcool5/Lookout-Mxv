@@ -9,10 +9,12 @@ PKG_NAME:=luci-app-lookout
 PKG_VERSION:=$(strip $(shell cat $(CURDIR)/../../VERSION 2>/dev/null || echo 0.0.0))
 PKG_RELEASE:=1
 
-PKG_MAINTAINER:=TheRohit <26402685+TheRohit@users.noreply.github.com>
+PKG_MAINTAINER:=rvcool5
 PKG_LICENSE:=MIT
 
 include $(INCLUDE_DIR)/package.mk
+
+LOOKOUT_PACKAGING := $(CURDIR)/../..
 
 define Package/luci-app-lookout
   SECTION:=luci
@@ -28,6 +30,7 @@ define Package/luci-app-lookout/description
   Adds Status → lookout to LuCI. It opens lookout's dashboard already signed in
   (a one-time code, valid for 60 seconds), or the setup wizard on first run.
   lookout's settings stay in its own dashboard.
+  Modified fork based on lookout by Rohit Meshram (https://github.com/TheRohit/lookout).
 endef
 
 define Build/Prepare
@@ -46,6 +49,8 @@ define Package/luci-app-lookout/install
 	$(INSTALL_DATA) $(PKG_BUILD_DIR)/acl.json $(1)/usr/share/rpcd/acl.d/luci-app-lookout.json
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/rpcd-lookout $(1)/usr/libexec/rpcd/lookout
 	$(INSTALL_DATA) $(PKG_BUILD_DIR)/dashboard.js $(1)/www/luci-static/resources/view/lookout/dashboard.js
+	$(INSTALL_DIR) $(1)/usr/share/licenses/luci-app-lookout
+	$(INSTALL_DATA) $(LOOKOUT_PACKAGING)/../LICENSE $(1)/usr/share/licenses/luci-app-lookout/LICENSE
 endef
 
 # rpcd loads plugins and ACL files at start; LuCI caches its menu

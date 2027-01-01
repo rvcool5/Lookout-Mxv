@@ -383,21 +383,23 @@ addEventListener('DOMContentLoaded', () => {{
     a.className = 'ghbtn'; a.href = 'https://github.com/rvcool5/Lookout-Mxv'; a.target = '_blank'; a.rel = 'noopener';
     a.setAttribute('aria-label', 'Lookout-Mxv on GitHub');
     const p = window.LOOKOUT_APPS && window.LOOKOUT_APPS.GitHub && window.LOOKOUT_APPS.GitHub.p;
-    a.innerHTML = (p ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${{p}}"/></svg>` : '') + '<span aria-hidden="true">GitHub</span>';
+    a.innerHTML = (p ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${{p}}"/></svg>` : '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 9v6M18 9a9 9 0 0 1-9 9"/></svg>') + '<span aria-hidden="true">GitHub</span>';
     bar.insertBefore(a, bar.firstChild);
   }}
   const vst = document.createElement('style');
-  vst.textContent = `.lk-demo-ver{{position:fixed;right:12px;bottom:10px;z-index:55;display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 9px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.11);box-shadow:0 4px 16px rgba(15,23,42,.11);font:600 11px/1 system-ui,-apple-system,sans-serif;color:#0f172a}}
-  :root[data-theme="dark"] .lk-demo-ver{{background:rgba(20,26,38,.88);border-color:rgba(255,255,255,.14);color:#e2e8f0}}
-  .lk-demo-ver a{{color:var(--v2-accent,#2563eb);text-decoration:none;padding:3px 7px;border-radius:999px;background:rgba(37,99,235,.1);white-space:nowrap}}
-  .lk-demo-ver a:hover{{background:rgba(37,99,235,.18)}}
-  @media (max-width:767px){{.lk-demo-ver{{right:8px;bottom:80px;font-size:10.5px;padding:3.5px 6px 3.5px 8px;gap:5px}}}}`;
+  vst.textContent = `.lk-demo-ver{{margin:14px auto 20px;width:fit-content;max-width:calc(100% - 24px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.11);box-shadow:0 2px 10px rgba(15,23,42,.06);font:500 11px/1.35 system-ui,-apple-system,sans-serif;color:#334155;text-align:center}}
+  :root[data-theme="dark"] .lk-demo-ver{{background:rgba(20,26,38,.88);border-color:rgba(255,255,255,.14);color:#cbd5e1}}
+  .lk-demo-ver .lk-demo-sw{{color:var(--v2-accent,#2563eb);font-weight:600;text-decoration:none;padding:3px 8px;border-radius:999px;background:rgba(37,99,235,.1);white-space:nowrap}}
+  .lk-demo-ver .lk-demo-sw:hover{{background:rgba(37,99,235,.18)}}
+  .lk-demo-ver .lk-demo-link{{color:inherit;text-decoration:underline;text-underline-offset:2px}}
+  .lk-demo-ver .lk-demo-sep{{opacity:.45}}
+  @media (max-width:767px){{.lk-demo-ver{{margin:12px auto 96px;font-size:10.5px;padding:6px 10px}}}}`;
   document.head.appendChild(vst);
-  const pill = document.createElement('div');
+  const pill = document.createElement('footer');
   pill.className = 'lk-demo-ver';
-  pill.setAttribute('aria-label', 'Demo version switcher');
-  pill.innerHTML = '<span>Demo: v2.0.0</span><a href="./v1.0.6/">Switch to v1.0.6</a>';
-  document.body.appendChild(pill);
+  pill.setAttribute('aria-label', 'Demo version and attribution');
+  pill.innerHTML = '<span><b>Demo: v2.0.0</b></span><a class="lk-demo-sw" href="./v1.0.6/">Switch to v1.0.6</a><span class="lk-demo-sep" aria-hidden="true">·</span><span>Modified fork · Based on <a class="lk-demo-link" href="https://github.com/TheRohit/lookout" target="_blank" rel="noopener">lookout by Rohit Meshram</a> · <a class="lk-demo-link" href="./LICENSE" target="_blank" rel="noopener">LICENSE</a></span>';
+  (document.querySelector('.app') || document.body).appendChild(pill);
 }});
 }})();
 """
@@ -436,19 +438,25 @@ def main():
     v1_demo_js_path = os.path.join(V1_DIR, "demo.js")
     v1_js = open(v1_demo_js_path, "r", encoding="utf-8").read()
     v1_js = v1_js.replace("/^\\/(api|lt)\\//", "/(^|\\/)((api|lt)\\/)/")
-    if "lk-demo-ver" not in v1_js:
+    if "lk-demo-attr" not in v1_js:
+        marker = "addEventListener('DOMContentLoaded', () => {\n  const vst = document.createElement('style');\n  vst.textContent = `.lk-demo-ver"
+        idx = v1_js.find(marker)
+        if idx != -1:
+            v1_js = v1_js[:idx].rstrip() + "\n"
         switcher_snip = """
 addEventListener('DOMContentLoaded', () => {
   const vst = document.createElement('style');
-  vst.textContent = `.lk-demo-ver{position:fixed;right:12px;bottom:10px;z-index:55;display:inline-flex;align-items:center;gap:6px;padding:4px 6px 4px 9px;border-radius:999px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.11);box-shadow:0 4px 16px rgba(15,23,42,.11);font:600 11px/1 system-ui,-apple-system,sans-serif;color:#0f172a}
-  :root[data-theme="dark"] .lk-demo-ver{background:rgba(20,26,38,.88);border-color:rgba(255,255,255,.14);color:#e2e8f0}
-  .lk-demo-ver a{color:#2563eb;text-decoration:none;padding:3px 7px;border-radius:999px;background:rgba(37,99,235,.1);white-space:nowrap}
-  @media (max-width:767px){.lk-demo-ver{right:8px;bottom:80px;font-size:10.5px;padding:3.5px 6px 3.5px 8px;gap:5px}}`;
+  vst.textContent = `.lk-demo-ver{margin:14px auto 20px;width:fit-content;max-width:calc(100% - 24px);box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 8px;padding:6px 12px;border-radius:16px;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.11);box-shadow:0 2px 10px rgba(15,23,42,.06);font:500 11px/1.35 system-ui,-apple-system,sans-serif;color:#334155;text-align:center}
+  :root[data-theme="dark"] .lk-demo-ver{background:rgba(20,26,38,.88);border-color:rgba(255,255,255,.14);color:#cbd5e1}
+  .lk-demo-ver .lk-demo-sw{color:#2563eb;font-weight:600;text-decoration:none;padding:3px 8px;border-radius:999px;background:rgba(37,99,235,.1);white-space:nowrap}
+  .lk-demo-ver .lk-demo-link{color:inherit;text-decoration:underline;text-underline-offset:2px}
+  .lk-demo-ver .lk-demo-sep{opacity:.45}
+  @media (max-width:767px){.lk-demo-ver{margin:12px auto 96px;font-size:10.5px;padding:6px 10px}}`;
   document.head.appendChild(vst);
-  const pill = document.createElement('div');
-  pill.className = 'lk-demo-ver';
-  pill.innerHTML = '<span>Demo: v1.0.6</span><a href="../">Switch to v2.0.0</a>';
-  document.body.appendChild(pill);
+  const pill = document.createElement('footer');
+  pill.className = 'lk-demo-ver lk-demo-attr';
+  pill.innerHTML = '<span><b>Demo: v1.0.6</b></span><a class="lk-demo-sw" href="../">Switch to v2.0.0</a><span class="lk-demo-sep" aria-hidden="true">·</span><span>Original snapshot · <a class="lk-demo-link" href="https://github.com/TheRohit/lookout" target="_blank" rel="noopener">lookout by Rohit Meshram</a> · <a class="lk-demo-link" href="../LICENSE" target="_blank" rel="noopener">LICENSE</a></span>';
+  (document.querySelector('.app') || document.body).appendChild(pill);
 });
 """
         v1_js = v1_js + switcher_snip
@@ -473,6 +481,7 @@ addEventListener('DOMContentLoaded', () => {
     with open(os.path.join(PUB, "demo.js"), "w", encoding="utf-8") as wf:
         wf.write(write_v2_demo_js(int(v2_data.get("t", int(time.time() * 1000)))))
     open(os.path.join(PUB, ".nojekyll"), "w").close()
+    shutil.copyfile(os.path.join(REPO, "LICENSE"), os.path.join(PUB, "LICENSE"))
     shutil.copyfile(os.path.join(PUB, "index.html"), os.path.join(PUB, "404.html"))
 
     # Measure total footprint
