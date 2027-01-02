@@ -13,7 +13,7 @@
   <img alt="License" src="https://img.shields.io/badge/license-MIT%20with%20Attribution-475569?style=flat-square">
 </p>
 
-<p align="center"><b>Lookout-Mxv v2.0.0 — A customizable Modern OS network portal, app blocker &amp; admin suite running directly on your OpenWrt router.</b><br>
+<p align="center"><b>Lookout-Mxv v2.0.0 — A customizable network portal, app blocker &amp; admin suite running directly on your OpenWrt router.</b><br>
 Real-time per-device speeds, router-level &amp; per-device app blocking, WireGuard VPN, topology, Wi-Fi &amp; channel tuning, diagnostics, and 30-day history.<br>
 100% local on the router. No cloud account, no external hardware, no tracking telemetry.<br>
 <sub>Modified fork — Based on <a href="https://github.com/TheRohit/lookout">lookout by Rohit Meshram</a>. Not affiliated with or endorsed by the original author.</sub></p>
